@@ -1,78 +1,89 @@
-# 월드 엔드 신드롬 (World End Syndrome) 한국어 패치 & Windows PC 포팅 도구
+# 월드 엔드 신드롬 한국어 패치와 Windows PC 포팅 도구
 
-**[▶ GitHub 릴리즈 페이지에서 최신 패치 · PC 포팅 도구 · 4컷 만화 완역집 내려받기](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases)**
+**[v1.1.0 다운로드](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/tag/v1.1.0)** · 이미 한국어 PC판을 만들었다면 **[PC판 업데이트](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Update-KR.zip)** 하나만 받으세요.
 
-Nintendo Switch 북미·유럽판 본편 **1.0.0 (v0 / 타이틀 ID `010048900CF64000`)** 전용 비공식 한국어 패치(Switch) 및 한국어 Windows 64비트 네이티브 PC 포팅 도구입니다.  
-게임 원본 ROM, 개인 키(`prod.keys`), 세이브 데이터는 배포 파일에 전혀 포함하지 않으며, 모든 변환과 패치 조립은 사용자 PC 로컬에서만 수행됩니다.
+「월드 엔드 신드롬」 Nintendo Switch 북미·유럽판 본편 1.0.0(v0, 타이틀 ID `010048900CF64000`)을 위한 비공식 한국어 패치입니다. Windows PC판에서는 **옵션 → 모드 → 4컷 만화**에서 「미하테 마을 4컷 신드롬」 한국어판 전 30화를 읽을 수 있습니다.
 
-![월드 엔드 신드롬 한국어 메인 타이틀 화면](docs/screenshots/01_title_ko.jpg)
+![월드 엔드 신드롬 한국어 타이틀 화면](docs/screenshots/01_title_ko.jpg)
 
----
+## 필요한 파일 고르기
 
-## 배포 패키지 구성
+| 하려는 일 | 내려받기 | 준비물 |
+| --- | --- | --- |
+| 기존 한국어 PC판에 만화와 최신 번역 추가 | **[PC판 업데이트](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Update-KR.zip)** | v1.0.0 또는 v1.0.1로 만든 PC판과 여유 공간 2GB |
+| 처음부터 한국어 PC판 만들기 | **[PC 포팅 도구](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Port-Tool-KR.zip)** | 보유한 본편과 여유 공간 9GB 이상. 파일로 입력할 때는 15GB 이상 |
+| Nintendo Switch에서 한국어로 플레이 | **[Switch 한글패치](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-Switch-Korean-Patch.zip)** | 본편에서 추출한 `romfs` 폴더와 여유 공간 5GB |
+| 게임 밖에서 만화와 일본어 원문 비교 | [4컷 만화 별책](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-Official-4Koma-KR-All30.zip) | 웹 브라우저. 압축을 풀고 `index.html` 열기 |
 
-[GitHub 릴리즈 페이지](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases)에서 용도에 맞는 최신 압축 파일을 받아 사용하세요. 세 패키지는 서로 독립적으로 동작합니다.
+PC 포팅 도구에는 한글패치와 한국어 만화가 모두 포함됩니다. Switch판은 원작의 조작과 실행 코드를 유지하며 PC 전용 모드는 포함하지 않습니다.
 
-| 패키지 | 대상 환경 | 준비물 | 포함 내용 |
-| :--- | :--- | :--- | :--- |
-| **Nintendo Switch 한글패치** | LayeredFS 적용 Switch | 본편에서 추출한 `romfs` 폴더 (빈 공간 3GB+) | 한국어 대본·UI·글꼴·그래픽·영상 26개 RomFS 차분 조립기 (원작 ExeFS·조작 유지, PC 전용 기능 제외) |
-| **한국어 Windows PC 포팅 도구** | Windows 10/11 64비트 (Vulkan 1.3) | 추출 폴더(`exefs`+`romfs`) 또는 본편 NSP·XCI + 개인 `prod.keys` (빈 공간 9~15GB+) | 한국어 패치 + Windows 네이티브 실행 파일 생성기 + PC 전용 편의 기능 일체 (Python·개발 도구 별도 설치 불필요) |
-| **공식 4컷 만화 한국어 완역집 (선택)** | 웹 브라우저 | 별도 준비물 없음 | 공식 웹 4컷 만화 『미하테 마을 4컷 신드롬』 전 30화 한국어 식질판 + 원문 비교 오프라인 HTML 뷰어 |
+> v1.0.1 도구에서 PC판 최종 검사 또는 Switch 패치 조립이 중단된 분은 v1.1.0의 해당 도구로 새 폴더에 다시 만들어 주세요. PC판 업데이트는 이미 생성된 게임에 적용합니다.
 
----
+## 기존 PC판 업데이트
 
-## 주요 한국어화 내역
+1. 게임을 종료한 뒤 PC판 업데이트 ZIP 전체를 새 폴더에 풉니다.
+2. `월드 엔드 신드롬 PC판 업데이트.exe`를 실행하고 기존 `worldend.exe`가 있는 폴더를 선택합니다.
+3. **업데이트**를 누르세요. 완료 후 게임을 실행하고 **옵션 → 모드 → 4컷 만화**를 선택하면 됩니다.
 
-- **시나리오 전편 완역**: 일본어 원문 `wes_all` 22,975행(런타임 대사 22,571행 · 선택지 137건 · 보이스 14,602건, 누락 글리프 0건). 지명 **‘미하테 마을’** · 제과사 **‘카미시로당’** 전편 통일, 도입부 핵심 2곳에 전용 글리프 기반 **‘세{미}상{하} 끝{테}’** 특수 루비 조판.
-- **메뉴 · UI · 그래픽 (Clean Plate)**: `global-metadata.dat` 522건 완역, 총 408개 표시 경로 Clean Plate 한국어 조판(시작 화면 **‘미하테 마을행’** 승차권, **오색 가이드북 5권** 붓글씨 식질, 카미시로당 소품 12종, 마을 간판·축제 노점·관광 지도 포함).
-- **영상 · 자막**: 게임 내 영상 12편 직접 식질(5,472개 차분 패킷) + PC판 이중언어 자막 17편(OP 「Brand-New World」 일·한 2단 가사, 캐릭터 인트로 12편 원근 추적 이름, 구~초코 판다 TVCM, 진상 편 OP 크레딧).
+기존 세이브와 설정은 유지됩니다. 개인 모드가 같은 파일을 바꿨다면 따로 보관하세요. `wes_runtime.dll`이 없는 초기 PC판은 최신 포팅 도구로 새 폴더에 만들어 주세요. [PC판 업데이트 안내](docs/PC_업데이트_안내.txt)
 
-| 특수 루비 및 한국어 대사 | 오색 가이드북 5권 · 카미시로당 소품 식질 |
+| 모드 탭에서 4컷 만화 선택 | 제1화 「잠입☆미하테 마을」 |
+| :---: | :---: |
+| ![모드 탭과 4컷 만화 항목](docs/screenshots/07_mod.png) | ![한국어 4컷 만화 뷰어](docs/screenshots/08_comic.png) |
+
+**← →**로 화를, **↑ ↓**로 컷을 바꿉니다. 휠로 포인터가 가리키는 곳을 확대하고 드래그로 이동할 수 있습니다. **전체 보기**는 한 화를 한눈에 보여 줍니다. 우클릭이나 Esc로 모드 탭에 돌아갑니다. 읽던 위치는 이 PC에 저장됩니다. 일부 에피소드에는 본편의 내용이 나옵니다.
+
+## 처음 설치할 때
+
+### Windows PC판
+
+1. PC 포팅 도구 ZIP을 쓰기 가능한 폴더에 모두 풉니다.
+2. `월드 엔드 신드롬 PC 포팅 도구.exe`에서 보유한 본편과 비어 있는 완성 폴더를 고릅니다. 추출된 본편은 `exefs`와 `romfs`가 나란히 있는 상위 폴더를 선택합니다.
+3. **PC판 만들기**를 누릅니다. 완료되면 완성 폴더에서 `worldend.exe`를 실행하세요.
+
+Windows 10·11 64비트, Vulkan 1.3 지원 그래픽 드라이버와 로컬 NTFS 또는 exFAT 드라이브를 사용하세요. 만화와 확장 메뉴에는 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)이 필요합니다.
+
+[PC 포팅 도구 안내](docs/PC_포팅_도구_안내.txt) · [플레이 안내와 단축키](docs/PC_플레이_안내.txt)
+
+![한국어 PC 포팅 도구](docs/screenshots/06_pc_port_tool_gui.jpg)
+
+### Nintendo Switch판
+
+1. Windows 10·11 64비트 PC에서 Switch 한글패치 ZIP을 새 폴더에 모두 풉니다.
+2. 보유한 본편의 `romfs` 폴더를 `Switch 한글패치 만들기.cmd` 위로 끌어 놓습니다.
+3. 26개 파일의 조립과 검사가 끝나면 생성된 `atmosphere` 폴더를 SD 카드 최상위에 복사합니다.
+
+[Switch 설치 및 되돌리기 안내](docs/Switch_한글패치_안내.txt)
+
+## 한국어화 범위
+
+- 시나리오 22,975행과 시스템 문구 522건을 한국어로 옮겼습니다. 지명은 ‘미하테 마을’, 제과사 이름은 ‘카미시로당’으로 통일했습니다. 도입부 두 곳에서는 ‘세상 끝’ 위에 ‘미하테’를 작게 표기해 이름의 뜻을 살렸습니다.
+- 타이틀 승차권, 오색 가이드북, 마을 간판, 축제 노점과 카미시로당 과자 등 화면에 나오는 그래픽을 한국어로 바꿨습니다.
+- 게임 내 영상 12편의 화면 글자를 한국어로 바꾸고 PC판 영상 17편에 자막을 넣었습니다.
+
+| 대사와 ‘세상 끝’의 작은 덧글자 | 오색 가이드북과 카미시로당 소품 |
 | :---: | :---: |
 | ![특수 루비 및 한국어 대사 화면](docs/screenshots/02_dialogue_ruby_ko.jpg) | ![오색 가이드북 5권 및 소품 식질 화면](docs/screenshots/03_booklets_cleanplate.jpg) |
 
----
+## PC판에서 쓸 수 있는 기능
 
-## Windows PC판 전용 편의 기능 (옵션 ‘모드’ 탭 통합)
+- **엔딩 분기와 공략집**에서 엔딩 7개, 8월 달력, 서브 미션 10종과 선택지별 진행 상황을 볼 수 있습니다.
+- **확장 앨범**에는 이벤트 CG 88장과 추가 그림 12장, 사운드 31곡과 회상 240장면이 있습니다.
+- **확장 저장·불러오기**는 목록과 격자 보기, 썸네일, 메모, 즐겨찾기, 잠금과 검색을 지원합니다. ‘어디서나 저장’을 켜면 저장이 허용된 장면에서 `S`는 빠른 저장, `Alt+S`는 저장 슬롯 선택, `L`은 불러오기입니다.
+- 선택지와 지도에 루트 힌트를 표시할 수 있습니다. 이름은 한글 두벌식으로 입력하고 `F11`로 전체 화면을 전환합니다.
 
-Switch 원본을 Windows 네이티브 실행 파일(`worldend.exe`)로 변환하면서, 옵션의 **‘모드’** 탭에서 취향대로 켜고 끌 수 있는 PC 전용 기능을 통합했습니다.
-
-- **인게임 16:9 「엔딩 분기 플로차트 & 공략집」**: 7개 엔딩 로드맵, 8월 달력, 5색 오라, 서브 미션 10종 및 스포일러 접기 퀴즈 정답, 전체 선택지 52곳 추적.
-- **확장 앨범 (CG 100장 · 사운드 31곡 · 단일 창 240장면 회상)**: 1080p CG 뷰어(`Ctrl+휠` 포인터 중심 확대/축소, `휠` CG/차분 이동), 공식 OST 27곡 + 변주 4곡 심리스 루프 및 맞춤 썸네일, 원작 스레드 단일 창 직접 로딩 회상 모드(세이브·플래그 격리).
-- **확장 세이브/로드 UI & 어디서나 저장**: 목록(Master-Detail) · 3×2 그리드 전환, 실시간 Vulkan 썸네일 캡처 & 구판 슬롯 배경 자동 복원, 메모·즐겨찾기·잠금·복사·삭제·검색, 더블클릭 즉시 로드, **`S` 빠른 저장 / `Alt+S` 슬롯 선택 / `L` 불러오기**.
-- **루트 표시 모드 & 한글 두벌식 이름 입력기**: 선택지 52곳·8월 지도 루트 배지(분기 영향 없는 선택지 11곳 별도 안내), 전입학 원서 한글 두벌식 직접 타자, 백로그 보이스 재생, 전 화면 마우스/키보드 조작, `F11` 전체 화면.
-
-| 확장 앨범 (1080p CG · OST · 회상) | 확장 세이브/로드 (목록 · 그리드 · 썸네일) |
+| 확장 앨범 | 확장 저장·불러오기 |
 | :---: | :---: |
 | ![확장 앨범 CG 뷰어](docs/screenshots/04_extended_album_cg.jpg) | ![확장 세이브 및 로드 화면](docs/screenshots/05_extended_save_load.jpg) |
 
----
+## v1.1.0 검증 범위
 
-## 적용 방법 요약
+추출한 본편 폴더로 PC판을 새로 만들어 실행했습니다. 만화와 공략집을 오가고, 빠른 저장 뒤 재실행해 같은 대사에서 이어지는지 확인했습니다. 두 기존 버전의 업데이트 결과도 새 PC판과 비교했습니다. PC와 Switch에서 한글 그래픽 408개를 대조했고 Switch 패치 26개를 Windows에서 조립해 검증했습니다.
 
-### 1. 한국어 Windows PC판 만들기
-1. [GitHub 릴리즈 페이지](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases)에서 최신 **PC 포팅 도구** 압축 파일을 받아 쓰기 가능한 새 폴더에 모두 풉니다.
-2. `월드 엔드 신드롬 PC 포팅 도구.exe`를 실행하고 보유한 원본(추출 폴더 `exefs`+`romfs`, 또는 본편 NSP/XCI + 개인 `prod.keys`)과 비어 있는 완성 폴더를 고른 뒤 **‘PC판 만들기’**를 누릅니다.
-3. 완료되면 완성 폴더의 `worldend.exe`를 실행합니다. 상세 조작법은 완성 폴더의 `플레이 안내.txt` 및 [PC 포팅 도구 안내](docs/PC_포팅_도구_안내.txt) · [PC판 플레이 안내](docs/PC_플레이_안내.txt)를 참고하세요.
+실제 Switch 본체에서의 구동과 다른 PC의 보안 경고는 확인하지 못했습니다. 이번 버전에서는 XCI와 대용량 압축 파일을 직접 입력하는 경로를 다시 시험하지 않았습니다. 일본판이나 업데이트가 섞인 원본은 지원하지 않습니다.
 
-![한국어 PC 포팅 도구 GUI](docs/screenshots/06_pc_port_tool_gui.jpg)
+## 저작권과 고지
 
-### 2. Nintendo Switch 한글패치 만들기
-1. [GitHub 릴리즈 페이지](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases)에서 최신 **Switch 한글패치** 압축 파일을 받아 새 폴더에 모두 풉니다.
-2. 보유한 본편에서 추출한 `romfs` 폴더를 `Switch 한글패치 만들기.cmd` 위로 끌어 놓습니다.
-3. 26개 차분 조립이 끝나면 생성된 `atmosphere` 폴더를 SD 카드 최상위에 복사합니다. 상세 내용은 [Switch 한글패치 안내](docs/Switch_한글패치_안내.txt)를 참고하세요.
+제작사 및 배급사와 무관한 비공식 한국어 패치입니다. 게임 원본, 개인 키, 세이브는 배포물에 들어 있지 않습니다. 변환은 사용자 PC에서 진행됩니다. 오류를 제보할 때 원본이나 키를 첨부하지 마세요.
 
----
-
-## 권장 환경 및 검증 범위
-
-- **지원 원본**: Nintendo Switch 북미·유럽판 본편 1.0.0 (`v0`, Title ID `010048900CF64000`) 전용 *(일본판·업데이트 혼합 덤프 미지원)*
-- **PC 권장 사양**: Windows 10/11 64비트, Vulkan 1.3 지원 그래픽 드라이버, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (확장 메뉴용), 로컬 NTFS/exFAT 드라이브
-- **검증 및 미실측 경계**: Windows PC판은 냉시동 10회, 30분 연속 진행, 추출 폴더 및 RAR 안 NSP 변환 일치(240파일), 확장 앨범(100 CG · 31곡 PCM), 단일 창 회상, 확장 세이브/로드(`S`/`Alt+S`/`L`, 더블클릭 즉시 로드), 작업 표시줄·판다 아이콘까지 실기 검증을 마쳤습니다. 실물 Nintendo Switch 기기 실기 구동, 실제 `.xci` 및 원본 크기 대형 `.7z`/`.zip` 전체 변환, 코드 서명 없는 타 PC 환경 SmartScreen 경고는 미실측 범위입니다.
-
----
-
-## 저작권 및 라이선스 고지
-
-- 본 프로젝트는 원작 제작사·배급사(ARC SYSTEM WORKS / TOYBOX Inc.)와 무관한 비공식 한국어 패치 및 개인용 포팅 도구입니다.
-- 사용한 오픈소스 구성 요소(Kirikae, LLD, nsromexefs, xdelta3, Noto Sans KR 등)의 라이선스와 고지서는 각 배포 패키지 내부의 `licenses`·`notices`·`tools` 폴더에 함께 수록되어 있습니다.
+「미하테 마을 4컷 신드롬」 작화 G3이다 · © ARC SYSTEM WORKS / TOYBOX Inc. 한국어 번역은 비공식입니다. Kirikae, LLD, nsromexefs, xdelta3, Noto Sans KR 등 사용 구성 요소의 고지는 각 패키지에 수록했습니다.
