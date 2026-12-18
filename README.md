@@ -1,6 +1,6 @@
 # 월드 엔드 신드롬 한국어 패치와 Windows PC 포팅 도구
 
-**[v1.2.0 다운로드](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/tag/v1.2.0)** · 이미 한국어 PC판을 만들었다면 **[PC판 업데이트](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Update-KR.zip)** 하나만 받으세요.
+**[v1.2.1 다운로드](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/tag/v1.2.1)** · 이미 한국어 PC판을 만들었다면 **[PC판 업데이트](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Update-KR.zip)** 하나만 받으세요.
 
 「월드 엔드 신드롬」 Nintendo Switch 북미·유럽판 본편 1.0.0(v0, 타이틀 ID `010048900CF64000`)을 위한 비공식 한국어 패치입니다. Windows PC판에서 **확장 앨범**을 켜면 **앨범 → 4컷 만화**에서 「미하테 마을 4컷 신드롬」 한국어판 전 30화를 읽을 수 있습니다.
 
@@ -10,7 +10,7 @@
 
 | 하려는 일 | 내려받기 | 준비물 |
 | --- | --- | --- |
-| 기존 한국어 PC판 업데이트 | **[PC판 업데이트](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Update-KR.zip)** | v1.0.0, v1.0.1 또는 v1.1.0으로 만든 PC판과 여유 공간 2GB |
+| 기존 한국어 PC판 업데이트 | **[PC판 업데이트](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Update-KR.zip)** | v1.0.0, v1.0.1, v1.1.0 또는 v1.2.0으로 만든 PC판과 여유 공간 2GB |
 | 처음부터 한국어 PC판 만들기 | **[PC 포팅 도구](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-PC-Port-Tool-KR.zip)** | 보유한 본편과 여유 공간 9GB 이상. 파일로 입력할 때는 15GB 이상 |
 | Nintendo Switch에서 한국어로 플레이 | **[Switch 한글패치](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-Switch-Korean-Patch.zip)** | 본편에서 추출한 `romfs` 폴더와 여유 공간 5GB |
 | 게임 밖에서 만화와 일본어 원문 비교 | [4컷 만화 별책](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/latest/download/WorldEndSyndrome-Official-4Koma-KR-All30.zip) | 웹 브라우저. 압축을 풀고 `index.html` 열기 |
@@ -41,7 +41,9 @@ PC 포팅 도구에는 한글패치와 한국어 만화가 모두 포함됩니�
 | :---: | :---: |
 | ![옵션의 모드 탭에서 확장 앨범 선택](docs/screenshots/07_mod.png) | ![4컷 만화 한 컷씩 보기](docs/screenshots/08_comic.png) |
 
-방향키 **← →**로 화를, **↑ ↓**로 컷을 바꿉니다. 패드에서는 십자키와 왼쪽 스틱을 쓸 수 있습니다. 탭을 바꾸거나 전후 화로 이동할 때는 **L·R**도 쓸 수 있습니다. 그림 위에서 휠로 확대하거나 축소하고 드래그로 옮길 수 있습니다. **전체 보기**는 한 화를 한눈에 보여 줍니다. 우클릭이나 Esc를 한 번 누르면 방금 읽은 화가 선택된 목록으로 돌아가고, 한 번 더 누르면 앨범을 닫습니다.
+방향키 **← →**로 화를, **↑ ↓**로 컷을 바꿉니다. 패드에서는 십자키와 왼쪽 스틱을 쓸 수 있습니다. 탭을 바꾸거나 전후 화로 이동할 때는 **L·R**도 쓸 수 있습니다. 그림 위에서 **휠**을 굴리면 위아래로 이동합니다. **Ctrl+휠**은 마우스 포인터를 중심으로 확대·축소합니다. **전체 보기**는 한 화를 한눈에 보여 줍니다. 우클릭이나 Esc를 한 번 누르면 방금 읽은 화가 선택된 목록으로 돌아가고, 한 번 더 누르면 앨범을 닫습니다.
+
+**별책**에서도 그림 위의 휠 조작은 같습니다. 원문 비교에서는 두 그림을 함께 확대하고 드래그로 좌우로 옮길 수 있습니다. 그림을 더블클릭하면 원래 크기로 돌아갑니다.
 
 ## 처음 설치할 때
 
@@ -86,11 +88,11 @@ Windows 10·11 64비트, Vulkan 1.3 지원 그래픽 드라이버와 로컬 NTFS
 | :---: | :---: |
 | ![확장 앨범 CG 뷰어](docs/screenshots/04_extended_album_cg.jpg) | ![확장 세이브 및 로드 화면](docs/screenshots/05_extended_save_load.jpg) |
 
-## v1.2.0 검증 범위
+## v1.2.1 검증 범위
 
-추출한 본편 폴더로 PC판을 새로 만들고 게임에서 확장 앨범을 켜 키보드와 모의 패드 입력으로 화·컷 이동, 이어 읽기, 목록과 타이틀 복귀를 확인했습니다. 확장 앨범을 끄면 원작 앨범이 열리는 것도 확인했습니다. 별도 화면 검사에서는 30화 120컷, 휠 확대와 드래그, 전체 보기를 시험했습니다. 세 구버전에서 업데이트한 결과도 새로 만든 PC판과 비교했습니다.
+v1.2.0에서 업데이트한 시험 사본으로 첫 대사와 다음 문장까지 진행했습니다. 게임에 들어간 만화 뷰어와 압축을 푼 별책에서 스크롤과 Ctrl+휠 확대·축소를 확인했습니다. 원문 비교의 동시 확대와 크기 복원, 게임 안에서 목차와 본문을 따로 스크롤하고 읽던 컷부터 다시 보는 동작도 확인했습니다.
 
-Switch 패치와 만화 별책은 v1.1.0과 같은 파일입니다. Switch 패치는 Windows에서 파일 26개를 조립해 확인했습니다. 실물 Switch와 다른 PC에서의 동작, 이번 버전의 XCI·대용량 압축 입력은 확인하지 못했습니다. 일본판이나 업데이트가 섞인 원본은 지원하지 않습니다.
+그림과 게임 런타임은 v1.2.0과 같습니다. 30화 120컷 검사, 구버전 세 종류의 업데이트, 저장·재실행은 [이전 버전](https://github.com/sirecoymarsh/worldend-syndrome-korean-patch/releases/tag/v1.2.0)의 결과를 재사용했습니다. Switch 패치는 변경되지 않았습니다. 실물 Switch나 다른 PC, 이번 버전의 XCI·대용량 압축 입력은 시험하지 않았습니다.
 
 ## 저작권과 고지
 
