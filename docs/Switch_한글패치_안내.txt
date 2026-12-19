@@ -1,58 +1,50 @@
-월드 엔드 신드롬  |  Nintendo Switch 한국어 패치
+월드 엔드 신드롬   |   Switch 한국어 패치 v1.2.4
+북미·유럽판 본편 1.0.0 (v0)   ·   010048900CF64000   ·   Windows 10/11 x64에서 제작
 
-북미·유럽판 본편 1.0.0 (v0)용입니다. 타이틀 ID는 010048900CF64000입니다.
-일본판, 업데이트를 적용한 덤프, 다른 게임 모드를 섞은 파일은 대상이 아닙니다.
-원본 게임과 키는 들어 있지 않습니다. PC 포팅 도구 없이 독립적으로 사용할 수 있습니다.
+설치
+1. 게임을 종료하고 ZIP을 새 폴더에 모두 풉니다. 작업 드라이브에 6GB 정도를 비워 두세요.
+2. 본편에서 추출한 romfs 폴더를 ‘Switch 한글패치 만들기.cmd’ 위에 끌어 놓습니다.
+   romfs 바로 아래에 Data가 있어야 합니다. v1.2.3 이하에서 올릴 때는 원본 romfs가 다시 필요합니다.
+   romfs를 명령 파일 옆에 두면 더블클릭으로 시작할 수 있습니다.
+3. 기능과 설치 대상을 차례로 고릅니다. ‘적용 완료’와 한글 파일 26개 확인 문구를 기다리세요.
 
-만들기  ·  Windows 10/11 64비트, 빈 공간 5GB 이상
-1. ZIP을 새 폴더에 모두 풉니다.
-2. 보유한 본편에서 추출한 romfs 폴더를 ‘Switch 한글패치 만들기.cmd’ 위로 끌어 놓습니다.
-   romfs 바로 아래에 Data가 있어야 합니다. 추출 폴더 전체를 끌어 놓아도 됩니다.
-   또는 romfs 폴더와 이 명령 파일을 나란히 놓고 명령 파일을 더블클릭합니다.
-3. 26개 모두 완료되면 같은 위치에 atmosphere 폴더가 생깁니다.
+어떤 구성을 고를까요?
+1  한글만      대사·그림·메뉴·영상 번역과 인물 소개 12명의 한글 이름, 오프닝 가사
+2  추천        한글만 + 4컷 만화 30편 + 화자명·제작진 한글 표기. 만화는 가방 → 앨범 → 기타에 있습니다.
+3  모두 켜기   추천 + 선택지 공략 + 실시간 지도 + 잠긴 수집품 미리 보기 + R3 중간 저장
+4  직접 선택   여덟 기능을 따로 고릅니다. 지도는 끄기, 도착할 때 안내, 실시간 표시 중 하나를 고릅니다.
 
-적용  ·  LayeredFS가 이미 작동하는 Switch
-게임을 종료합니다. 같은 타이틀의 기존 파일 교체 모드가 있다면 따로 보관하세요.
-새 atmosphere 폴더를 SD 카드 최상위에 복사합니다. 아래 위치에 Data 폴더가 생겨야 합니다.
-atmosphere\contents\010048900CF64000\romfs\Data
-다시 실행해 한국어 시작 화면과 첫 대사를 확인합니다.
+영상 자막
+인물 소개 12편, 카미시로당 광고와 오프닝 4편은 영상 재생에 맞춰 글자를 표시합니다.
+오프닝 가사는 일본어와 한국어를 함께 표시합니다. 끄려면 4번에서 ‘오프닝 한·일 가사’에 0을 누르세요.
+오프닝 가사를 꺼도 한국어 이름과 제작진은 남습니다. 1~3번은 모두 오프닝 가사가 켜집니다.
+진상 엔딩은 원래 영상과 곡을 유지합니다. 오프닝 가사 설정에 따라 아래쪽 여백에 가사를 표시합니다.
 
-패치 범위
-대사·선택지·글꼴·메뉴·그림·게임 내 영상의 한국어 표시를 위한 RomFS 파일만 바꿉니다.
-게임 실행 코드와 원래 입력 방식은 유지합니다. PC판의 모드·공략·추가 앨범·저장 단축키는 없습니다.
-원래 이름 입력 방식이 유지되므로 한글 키보드는 추가되지 않습니다.
+일반 엔딩곡 선택
+1~3번은 원래 연주곡을 유지합니다. 보컬을 들으려면 첫 메뉴에서 4번을 골라 마지막 질문에 1을 누르세요.
+일반 엔딩 다섯 편에서 게임에 들어 있는 〈Unending blue〉를 재생하고 가사를 표시합니다.
+오프닝 가사를 꺼도 이 곡의 가사는 표시됩니다. 원래 연주곡으로 돌아가려면 마지막 질문에서 0을 누르세요.
+레이 엔딩은 보컬을 고른 경우에만 후주까지 들리도록 크레딧 속도를 다른 네 편에 맞춥니다.
+가사는 게임 음원을 듣고 옮긴 전사본과 한국어 번역입니다.
+모든 구성에 영상 자막용 실행 모듈이 들어 있습니다. romfs와 함께 exefs 및 해당 패치를 한 세트로 설치하세요.
 
-되돌리기
-게임을 종료하고 이번에 복사한 26개 파일만 제거합니다. 아래의 목록을 참고하세요.
-기존에 따로 둔 모드는 원래 위치에 복원합니다. 다른 타이틀과 세이브 폴더는 건드리지 않습니다.
+설치 대상
+1  Switch 폴더    새 설치라면 만들어진 atmosphere 폴더를 SD 카드 최상위에 복사하세요.
+2  에뮬레이터     에덴에서 이 게임의 모드 폴더를 열어 WES_KO 폴더째 넣고 게임 속성에서 켜세요.
+                  예전 WES_KO는 따로 옮기고 새 폴더로 교체하세요. 두 폴더를 합치면 이전 기능이 남을 수 있습니다.
+3  Switch SD      PC에 연결한 카드의 드라이브 문자를 누르고 대상을 확인하세요. 이미 atmosphere 폴더가 필요합니다.
+다시 설정할 때는 v1.2.4 명령 파일에서 같은 설치 대상을 고르세요. 이때는 기존 v1.2.4 파일을 재사용합니다. SD 카드의 기존 설정을 바꿀 때는 3번을 쓰세요.
+제거하려면 첫 메뉴에서 9를 누르고 대상을 고릅니다. 직접 고친 파일은 남습니다. 세이브는 건드리지 않습니다.
+에덴의 모드 폴더에 직접 복사했다면 그곳의 WES_KO를 끄거나 따로 옮기세요.
 
-파일 목록  ·  romfs 기준
-Data/Managed/Metadata/global-metadata.dat
-Data/StreamingAssets/Switch/game/bg_png
-Data/StreamingAssets/Switch/game/cast_png/body
-Data/StreamingAssets/Switch/game/pic_png
-Data/StreamingAssets/Switch/prefab
-Data/StreamingAssets/Switch/ui/_adv/_adv
-Data/StreamingAssets/Switch/ui/_adv/ending
-Data/StreamingAssets/Switch/ui/_menu/_menu
-Data/StreamingAssets/Switch/ui/_menu/collection
-Data/StreamingAssets/Switch/ui/_menu/map
-Data/StreamingAssets/Switch/ui/_menu/memory
-Data/StreamingAssets/Switch/ui/_menu/mission
-Data/StreamingAssets/Switch/ui/_menu/name
-Data/StreamingAssets/Switch/ui/_menu/personal
-Data/StreamingAssets/Switch/ui/_menu/tips
-Data/StreamingAssets/Switch/ui/_option
-Data/StreamingAssets/Switch/ui/_sys
-Data/StreamingAssets/Switch/ui/_title
-Data/StreamingAssets/Switch/ui/start
-Data/level1
-Data/level2
-Data/resources.assets
-Data/sharedassets0.assets
-Data/sharedassets1.assets
-Data/sharedassets2.assets
-Data/StreamingAssets/movie.cpk
+플레이 중
+· 공략과 미리 보기에는 스포일러가 있습니다. 미리 보기로 수집 기록이 바뀌지는 않습니다.
+· 실시간 지도는 8월 탐색 중 ★ 열린 이벤트, ◇ 조건 부족, ◆ 미션·CG, ● 오라를 표시합니다.
+· 대사·선택지·세부 장소에서 ‘R3 저장’이 보일 때 오른쪽 스틱을 누르세요. 빈 슬롯에만 저장합니다.
+  R3로 만든 기록은 불러올 때도 R3 저장을 켜 두세요. 전체 지도에서는 원래 저장 메뉴를 사용합니다.
 
-원작의 권리는 각 권리자에게 있습니다. 비공식 한국어 패치입니다.
-글꼴과 xdelta3의 고지는 tools 폴더에 있습니다.
+확인한 범위
+에덴 Windows x64의 독립 시험 환경에서 합성과 재생을 확인했습니다. 실물 Switch는 미검증입니다.
+본편의 영상 순서, 크레딧 내용과 엔딩 분기는 그대로 둡니다. 다른 영상·음원 파일은 필요하지 않습니다.
+실기는 LayeredFS가 작동하는 환경, 에덴은 일반 게임 등록 방식이 대상입니다. main 직접 실행은 지원하지 않습니다.
+일본판·다른 빌드·다른 실행 모드와의 혼용은 지원하지 않습니다. 원본 게임, 키, 세이브는 들어 있지 않습니다.
